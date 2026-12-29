@@ -141,6 +141,11 @@ function loadMatter() {
     }
     typingBox.value = '';
     display.scrollTop = 0;
+    // ===== AUTO SCROLL SETUP - JS se hi style de diya, HTML chhedne ki jarurat nahi =====
+    display.style.maxHeight = '150px';
+    display.style.overflowY = 'auto';
+    display.style.scrollBehavior = 'smooth';
+    display.style.lineHeight = '2.1';
 }
 
 function useCustom() {
@@ -170,6 +175,8 @@ function startTest() {
     tb.disabled = false; tb.value = ''; tb.focus();
     clearInterval(timerInterval);
     document.getElementById('timer').innerText = String(Math.floor(timeLeft / 60)).padStart(2, '0') + ':00';
+    // Test start hote hi display ko upar le aao
+    document.getElementById('display').scrollTop = 0;
 }
 
 function startTimerNow() {
@@ -217,6 +224,12 @@ function checkTyping(){
         }
     });
     displayBox.innerHTML = html;
+
+    // ===== AUTO SCROLL FIX - Yahi main kaam hai =====
+    let currentEl = displayBox.querySelector('.current-word');
+    if(currentEl){
+        currentEl.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+    }
 }
 
 function finishTest() {
